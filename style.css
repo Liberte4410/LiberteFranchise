@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    Liberté（リベルテ）FC募集LP - カスタムスタイルシート (集客インパクト強化版)
    ========================================================================== */
 
@@ -394,23 +394,25 @@ body {
 }
 
 .hero-eyebrow {
-  width: max-content;
+  width: 83%;
   max-width: 100%;
   margin: 0 0 clamp(12px, 1.08vw, 18px);
-  padding-bottom: 0;
+  padding: 0 0 0 .55em;
   position: relative;
-  font-size: clamp(22px, 2.26vw, 38px);
+  text-align: center;
+  font-size: clamp(26px, 2.95vw, 48px);
   font-weight: 900;
   letter-spacing: -.045em;
   line-height: 1.25;
   white-space: nowrap;
+  box-sizing: border-box;
 }
 
 .hero-space {
   text-decoration: underline;
   text-decoration-color: #38a7ca;
-  text-decoration-thickness: 2px;
-  text-underline-offset: .24em;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: .22em;
 }
 
 .hero-recruitment {
@@ -648,7 +650,7 @@ body {
   .hero-waves { height: 70%; width: 200%; left: -45%; }
   .franchise-hero__inner { display: flex; flex-direction: column; width: 92%; max-width: 720px; min-height: 0; padding: 24px 0 30px; }
   .hero-intro { text-align: center; }
-  .hero-eyebrow { margin: 0 auto 18px; font-size: min(4.1vw, 32px); letter-spacing: -.04em; padding-bottom: .22em; }
+  .hero-eyebrow { width: 100%; margin: 0 auto 18px; padding: 0 0 .16em .6em; font-size: min(6.8vw, 44px); letter-spacing: -.045em; }
   .hero-recruitment { width: max-content; max-width: 100%; margin: 0 auto 10px; padding: .2em 1.15em .3em; font-size: min(4.6vw, 36px); min-height: 1.8em; }
   .hero-title { font-size: min(9.85vw, 77px); letter-spacing: -.08em; line-height: 1.18; }
   .hero-title span { margin: 0 auto; }
@@ -991,3 +993,94 @@ body { font-family: 'Noto Sans JP', 'Zen Kaku Gothic New', sans-serif; }
   .hero-fact dd { font-size: 5.2vw; }
   .hero-fact--style dd { font-size: 4.2vw; height: 1.734em; }
 }
+
+/* --- ファーストビュー：初期費用ゼロ可能ハイライト --- */
+.hero-zero-cost {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  max-width: 100%;
+  margin: 14px auto 0;
+  padding: .46em 1.25em;
+  border: 1.5px solid #2b6e99;
+  border-radius: 999px;
+  background: linear-gradient(115deg, #ffffff 0%, #edf7fc 100%);
+  box-shadow: 0 6px 18px rgba(24, 62, 93, .09);
+  font-size: clamp(14px, 1.3vw, 20px);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.hero-zero-cost::before,
+.hero-zero-cost::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  pointer-events: none;
+}
+
+.hero-zero-cost::before {
+  top: -6.5px;
+  width: 11px;
+  height: 11px;
+  background: #2b6e99;
+}
+
+.hero-zero-cost::after {
+  top: -4.5px;
+  width: 11px;
+  height: 11px;
+  background: #f6fbfe;
+}
+
+.hero-zero-cost__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .16em .68em;
+  border-radius: 999px;
+  background: linear-gradient(115deg, #193e5e, #2b678f);
+  color: #fff;
+  font-size: .74em;
+  font-weight: 900;
+  letter-spacing: .06em;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.hero-zero-cost strong {
+  color: #183e5d;
+  font-size: 1.08em;
+  font-weight: 900;
+  letter-spacing: -.01em;
+  background: linear-gradient(transparent 68%, #cbe9f7 68%);
+  padding: 0 .1em;
+}
+
+@media (max-width: 1023px) {
+  .hero-zero-cost {
+    margin-top: 14px;
+    padding: .48em 1.2em;
+    font-size: min(3.4vw, 22px);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-zero-cost {
+    margin-top: 12px;
+    padding: 8px 18px;
+    gap: 8px;
+    font-size: clamp(14px, 3.85vw, 18px);
+  }
+  .hero-zero-cost__badge {
+    font-size: .75em;
+    padding: .14em .62em;
+  }
+  .hero-support {
+    margin: 14px 0 12px;
+  }
+}
+

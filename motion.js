@@ -46,6 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 開業プランセクション
     '#plan .lp-heading',
     '#plan .lp-price-overview > div',
+    '#plan .lp-zero-callout',
     '#plan .lp-cost-choices > div',
 
     // オーナーの声セクション

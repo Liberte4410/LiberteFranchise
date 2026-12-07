@@ -38,13 +38,13 @@
 
 /* 出店の2タイプ。イラスト・見出し・指標の順序と高さをそろえる。 */
 .lp-type-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; align-items:stretch; }
-.lp-type-card { --type-accent:#193e5e; border:1px solid #adc8d9; border-radius:14px; background:#fff; overflow:hidden; }
+.lp-type-card { --type-accent:#193e5e; display:flex; flex-direction:column; border:1px solid #adc8d9; border-radius:14px; background:#fff; overflow:hidden; }
 .lp-type-b { --type-accent:#347a9f; }
 .lp-type-heading { padding:22px 28px; background:var(--type-accent); color:#fff; }
 .lp-type-heading > span { display:block; color:#d2e9f4; font-size:13px; letter-spacing:.16em; margin-bottom:5px; }
 .lp-type-heading h3 { font-size:30px; color:#fff; }
 .lp-type-heading p { font-size:18px; margin-top:5px; }
-.lp-type-body { padding:24px 28px 28px; display:grid; grid-template-rows:auto minmax(111px,auto) auto 1fr auto; gap:22px; }
+.lp-type-body { flex:1; padding:24px 28px 28px; display:grid; grid-template-rows:auto minmax(111px,auto) auto 1fr auto; gap:22px; }
 .lp-type-illustration { padding:8px 4px 16px; background:#f3f9fc; border-radius:8px; }
 .lp-type-illustration img { width:100%; height:auto; max-height:245px; object-fit:contain; }
 .lp-type-illustration figcaption { text-align:center; font-size:16px; font-weight:700; color:var(--type-accent); }
@@ -208,8 +208,8 @@
 .shimmer-glow::after { display:none!important; }
 
 /* Decorative color is limited to illustrations; the brand and buttons stay consistent. */
-.lp-type-a .lp-type-illustration { background:#f9f6ef; }
-.lp-type-b .lp-type-illustration { background:#f5fbf7; }
+.lp-type-a .lp-type-illustration { background:#f5fbf7; }
+.lp-type-b .lp-type-illustration { background:#f9f6ef; }
 .lp-need:nth-child(2) .lp-icon,
 .lp-reason-card:nth-child(2) .lp-icon,
 .lp-support-list li:nth-child(3n + 2) .lp-icon { color:#447f73; }
@@ -262,6 +262,7 @@ button, summary, [role="button"], #floating-cta,
  .lp-eyebrow { font-size:12px; margin-bottom:10px; letter-spacing:.12em; }
  .lp-section h3 { font-size:22px; }
  .lp-section .lp-note { font-size:14px; line-height:1.85; }
+ .lp-section .lp-container > .lp-note { padding-inline:18px; }
  .lp-pc-br { display:none; }
  .lp-needs-grid { grid-template-columns:1fr; gap:0; }
  .lp-need { display:grid; grid-template-columns:55px minmax(0,1fr); column-gap:20px; row-gap:10px; text-align:left; padding:22px 10px; }
@@ -391,6 +392,7 @@ button, summary, [role="button"], #floating-cta,
  .lp-reason-card h3 { margin:0; }
 }
 @media (max-width:359px) {
+ .lp-section .lp-container > .lp-note { padding-inline:14px; }
  .lp-support-list { grid-template-columns:1fr; }
  .lp-support-list li { flex-direction:row; justify-content:flex-start; align-items:center; min-height:64px; }
  .lp-support-title { grid-template-columns:1fr; }
@@ -416,3 +418,560 @@ button, summary, [role="button"], #floating-cta,
  .lp-store-milestones strong { font-size:24px; }
  .lp-store-milestones > div > span { font-size:13px; }
 }
+
+/* 初期費用ゼロ可能ハイライト（開業費用セクション） */
+.lp-zero-callout {
+  margin-top: 22px;
+  padding: 26px 32px;
+  border-radius: 14px;
+  border: 1px solid #2b678f;
+  background: linear-gradient(120deg, #193e5e 0%, #245a80 100%);
+  color: #e6f3fa;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  box-shadow: 0 12px 28px rgba(25, 62, 94, .12);
+}
+.lp-zero-callout__head {
+  padding-right: 28px;
+  border-right: 1px solid rgba(196, 226, 242, .35);
+  white-space: nowrap;
+}
+.lp-zero-callout__tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(210, 233, 244, .18);
+  border: 1px solid rgba(210, 233, 244, .45);
+  color: #d6eef9;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1.5;
+}
+.lp-zero-callout h3 {
+  color: #fff;
+  font-size: 30px;
+  line-height: 1.3;
+  letter-spacing: .02em;
+}
+.lp-zero-callout p {
+  font-size: 17px;
+  line-height: 1.85;
+  color: #e6f3fa;
+}
+.lp-zero-callout p strong {
+  color: #fff;
+  background: linear-gradient(transparent 72%, rgba(141, 211, 242, .38) 72%);
+  padding: 0 2px;
+}
+
+@media (max-width: 1100px) {
+  .lp-zero-callout {
+    padding: 22px 24px;
+    gap: 20px;
+  }
+  .lp-zero-callout__head {
+    padding-right: 20px;
+  }
+  .lp-zero-callout h3 {
+    font-size: 26px;
+  }
+  .lp-zero-callout p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .lp-zero-callout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 16px;
+    padding: 22px 18px;
+  }
+  .lp-zero-callout__head {
+    padding: 0 0 14px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(196, 226, 242, .3);
+    text-align: center;
+    white-space: normal;
+  }
+  .lp-zero-callout__tag {
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+  .lp-zero-callout h3 {
+    font-size: clamp(23px, 6.4vw, 28px);
+  }
+  .lp-zero-callout p {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+}
+
+/* ==========================================================================
+   独自お問い合わせフォーム（Google Apps Script 連携）
+   ========================================================================== */
+.cf-wrap {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  color: #1d3d57;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.cf-wrap *, .cf-wrap *::before, .cf-wrap *::after {
+  box-sizing: border-box;
+}
+.cf-panel[hidden] {
+  display: none !important;
+}
+.cf-honeypot {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ステップバー（入力 → 確認 → 完了） */
+.cf-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+.cf-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 10px;
+  border-radius: 10px;
+  background: #edf5fa;
+  border: 1px solid #d2e4ef;
+  color: #607d90;
+  font-size: 15px;
+  font-weight: 700;
+}
+.cf-step > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  color: #607d90;
+  font-size: 13px;
+  font-weight: 900;
+}
+.cf-step.is-active {
+  background: linear-gradient(120deg, #193e5e, #285f86);
+  border-color: #193e5e;
+  color: #fff;
+}
+.cf-step.is-active > span {
+  background: #fff;
+  color: #193e5e;
+}
+.cf-step.is-done {
+  background: #e1f1fa;
+  border-color: #9dc5dc;
+  color: #193e5e;
+}
+.cf-step.is-done > span {
+  background: #306d96;
+  color: #fff;
+}
+
+/* フォーム項目 */
+.cf-field {
+  margin: 0 0 22px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.cf-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0 0 10px;
+  padding: 0;
+  color: #183e5d;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.cf-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+.cf-badge--req {
+  background: #d14343;
+  color: #fff;
+}
+.cf-badge--opt {
+  background: #eef4f8;
+  border: 1px solid #b8cddb;
+  color: #4a667c;
+}
+.cf-subfields {
+  display: grid;
+  gap: 14px;
+}
+.cf-subfield {
+  min-width: 0;
+}
+.cf-sublabel {
+  display: block;
+  margin: 0 0 6px;
+  color: #36556c;
+  font-size: 14px;
+  font-weight: 700;
+}
+.cf-subnote {
+  font-weight: 500;
+  color: #607d90;
+  margin-left: 4px;
+}
+
+/* 入力コントロール（iOSズーム防止のため16px以上） */
+.cf-input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1.5px solid #c5dae7;
+  border-radius: 10px;
+  background: #f8fbfd;
+  color: #18364f;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.cf-input::placeholder {
+  color: #8ca3b3;
+}
+.cf-input:focus {
+  outline: none;
+  border-color: #2c6f9b;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(48, 109, 150, .16);
+}
+.cf-input.is-invalid {
+  border-color: #d14343;
+  background: #fff8f8;
+}
+.cf-select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #306d96 50%), linear-gradient(135deg, #306d96 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 40px;
+}
+.cf-textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+
+/* ラジオボタン */
+.cf-radio-group {
+  display: grid;
+  gap: 10px;
+}
+.cf-radio-group--inline {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cf-radio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid #c5dae7;
+  border-radius: 10px;
+  background: #f8fbfd;
+  color: #18364f;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cf-radio:has(input:checked) {
+  border-color: #245a80;
+  background: #edf6fb;
+  color: #193e5e;
+}
+.cf-radio input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #193e5e;
+  flex-shrink: 0;
+}
+
+/* 郵便番号＋住所検索ボタン */
+.cf-zip-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: stretch;
+}
+.cf-zip-btn {
+  padding: 0 20px;
+  min-height: 48px;
+  border: 1.5px solid #2b678f;
+  border-radius: 10px;
+  background: #eef6fb;
+  color: #193e5e;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cf-zip-btn:hover {
+  background: #dceef8;
+}
+.cf-zip-btn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+.cf-zip-status {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #28648a;
+  min-height: 0;
+}
+.cf-zip-status.is-error {
+  color: #c53030;
+}
+
+/* ヒント・エラー・メール案内 */
+.cf-hint {
+  margin: 8px 0 0;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+  color: #4a667c;
+}
+.cf-field-error {
+  margin: 6px 0 0;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  color: #c53030;
+}
+.cf-field-error:empty {
+  display: none;
+}
+.cf-alert {
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.65;
+}
+.cf-alert--error {
+  background: #fff5f5;
+  border: 1px solid #f2b8b5;
+  color: #b42318;
+}
+.cf-mail-notice {
+  margin: 26px 0 24px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: #f3f9fc;
+  border: 1px solid #d5e6f0;
+  color: #36556c;
+  font-size: 14px;
+}
+.cf-mail-notice p {
+  font-size: 14px !important;
+  line-height: 1.8 !important;
+  margin: 0;
+}
+.cf-mail-notice p + p {
+  margin-top: 10px;
+}
+.cf-mail-notice strong {
+  color: #193e5e;
+  word-break: break-all;
+}
+@media (min-width: 768px) {
+  .cf-pc-break { display: block; }
+}
+
+/* ボタン */
+.cf-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+.cf-actions--split {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+}
+.cf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 14px 32px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.cf-btn--primary {
+  min-width: min(100%, 280px);
+  background: linear-gradient(115deg, #398daf, #285f86 65%, #1b4569);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(27, 77, 113, .18);
+}
+.cf-btn--primary:hover {
+  filter: brightness(1.05);
+}
+.cf-btn--primary:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+.cf-btn--secondary {
+  background: #fff;
+  border-color: #9ec0d4;
+  color: #193e5e;
+}
+.cf-btn--secondary:hover {
+  background: #f0f7fb;
+}
+
+/* 確認画面 */
+.cf-confirm-lead {
+  margin: 0 0 18px;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #193e5e;
+}
+.cf-confirm-list {
+  margin: 0;
+  border-top: 1px solid #d5e5ef;
+}
+.cf-confirm-list > div {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e2eef5;
+}
+.cf-confirm-list dt {
+  font-size: 14px;
+  font-weight: 700;
+  color: #4a667c;
+}
+.cf-confirm-list dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #18364f;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 完了画面 */
+.cf-complete {
+  text-align: center;
+  padding: 16px 8px;
+}
+.cf-complete-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: #e3f4fc;
+  border: 2px solid #306d96;
+  color: #193e5e;
+  font-size: 32px;
+  font-weight: 900;
+}
+.cf-complete h3 {
+  margin: 0 0 12px;
+  font-size: 24px !important;
+  color: #193e5e;
+}
+.cf-complete p {
+  font-size: 16px !important;
+  color: #36556c;
+}
+.cf-complete-sub {
+  margin-top: 10px !important;
+  font-size: 14px !important;
+  color: #5b7486 !important;
+}
+
+@media (max-width: 767px) {
+  .cf-wrap {
+    padding: 0 18px;
+  }
+  .cf-steps {
+    gap: 6px;
+    margin-bottom: 22px;
+  }
+  .cf-step {
+    padding: 10px 6px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .cf-step > span {
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+  }
+  .cf-radio-group--inline {
+    grid-template-columns: 1fr;
+  }
+  .cf-zip-btn {
+    padding: 0 14px;
+    font-size: 14px;
+  }
+  .cf-mail-notice {
+    padding: 15px 14px;
+  }
+  .cf-actions--split {
+    grid-template-columns: 1fr;
+  }
+  .cf-actions--split .cf-btn--primary {
+    order: -1;
+  }
+  .cf-btn {
+    width: 100%;
+  }
+  .cf-confirm-list > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+
