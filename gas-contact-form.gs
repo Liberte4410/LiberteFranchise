@@ -1,26 +1,61 @@
 /**
  * Liberté（リベルテ）FC募集LP お問い合わせフォーム用 Google Apps Script
  *
- * 【設定手順】
- * 1. Googleスプレッドシートを新規作成する
- * 2. メニュー「拡張機能」→「Apps Script」を開く
- * 3. このファイルの中身をすべて貼り付けて保存する
- * 4. 右上「デプロイ」→「新しいデプロイ」→ 種類「ウェブアプリ」を選択
- *    - 次のユーザーとして実行：自分
- *    - アクセスできるユーザー：全員
- * 5. 「デプロイ」を押し、発行されたウェブアプリURL（.../exec）を
- *    script.js の GAS_ENDPOINT_URL に貼り付ける
+ * 【From（送信元）を info@4410-corp.jp にするための事前設定】
+ * 1. このGASを動かしているGmail（nsiwamoto@gmail.com）をブラウザで開く
+ * 2. 右上の歯車アイコン →「すべての設定を表示」→「アカウントとインポート」タブを開く
+ * 3. 「名前：」欄の「他のメールアドレスを追加」をクリック
+ * 4. info@4410-corp.jp とSMTPサーバー情報（メールサーバー・ID・パスワード）を入力して認証完了させる
+ *    ※認証が完了すると、下のコードが自動で From: info@4410-corp.jp を使って送信します。
+ *    ※未設定のままでもエラーにならないよう、自動で通常送信にフォールバックします。
  *
- * 【本番メールアドレスへの切り替え】
- * 下の ADMIN_EMAIL と REPLY_TO_EMAIL を 'info@4410-corp.jp' に書き換え、
- * Apps Script の「デプロイ」→「デプロイを管理」→ 鉛筆アイコン →
- * バージョン「新バージョン」を選んで「デプロイ」してください（URLは変わりません）。
+ * 【コード更新時の反映手順（URLを変えない方法）】
+ * 1. Apps Script でこのコードを貼り付けて保存（Ctrl + S）
+ * 2. 右上「デプロイ」→「デプロイを管理」をクリック
+ * 3. 右上の鉛筆アイコン（編集）をクリック
+ * 4. バージョンを「新バージョン」に変更して「デプロイ」をクリック
+ *    ※初回のみ GmailApp の権限承認画面が出るので「詳細」→「移動」→「許可」で進めてください。
+ *    ※URLは変わらないため script.js の修正は不要です。
  */
 
-// ▼ テスト用アドレス（本番時に 'info@4410-corp.jp' へ変更）
-const ADMIN_EMAIL = 'marina_tanaka_0515@yahoo.co.jp';
-const REPLY_TO_EMAIL = 'marina_tanaka_0515@yahoo.co.jp';
+const ADMIN_EMAIL = 'info@4410-corp.jp';
+const FROM_EMAIL = 'info@4410-corp.jp';
+const REPLY_TO_EMAIL = 'info@4410-corp.jp';
 const SENDER_NAME = 'Liberté（リベルテ）FC本部';
+
+function sendMailSmart(to, subject, body, replyTo) {
+  const options = {
+    name: SENDER_NAME,
+    replyTo: replyTo || REPLY_TO_EMAIL
+  };
+
+  // Gmail の「他のメールアドレス（エイリアス）」に登録されていれば From に指定
+  const aliases = GmailApp.getAliases();
+  const matchedAlias = aliases.find(
+    (a) => a.toLowerCase() === FROM_EMAIL.toLowerCase()
+  );
+  if (matchedAlias) {
+    options.from = matchedAlias;
+  }
+
+  GmailApp.sendEmail(to, subject, body, options);
+}
+
+/**
+ * 動作確認用（エディタ上から「testCheckAlias」を選んで「実行」）
+ * ・GmailApp の権限承認を事前に済ませる
+ * ・info@4410-corp.jp がエイリアスとして認識されているかログで確認する
+ */
+function testCheckAlias() {
+  const aliases = GmailApp.getAliases();
+  Logger.log('登録済みエイリアス一覧: ' + JSON.stringify(aliases));
+  const ok = aliases.some((a) => a.toLowerCase() === FROM_EMAIL.toLowerCase());
+  Logger.log(
+    ok
+      ? `OK: ${FROM_EMAIL} を From として送信できます。`
+      : `NG: ${FROM_EMAIL} が見つかりません。Gmail の「他のメールアドレスを追加」の認証を完了してください。`
+  );
+}
 
 function doPost(e) {
   try {
@@ -30,7 +65,7 @@ function doPost(e) {
 
     const data = JSON.parse(e.postData.contents);
 
-    // スパム対策（ハニーポット項目に値が入っていれば何もせず正常終了を返す）
+    // スパム対策（ハニーポット）
     if (data.website) {
       return createJsonResponse({ status: 'ok' });
     }
@@ -99,13 +134,11 @@ function doPost(e) {
       `■ ご相談内容：\n${data.message ? data.message : '（未入力）'}`
     ].join('\n');
 
-    // 1. 管理者（テスト先／本番先）へ通知メール送信
-    MailApp.sendEmail({
-      to: ADMIN_EMAIL,
-      replyTo: data.email || REPLY_TO_EMAIL,
-      name: SENDER_NAME,
-      subject: `【Liberté FC】お問い合わせがありました（${data.name}様 / ${data.inquiryType}）`,
-      body: [
+    // 1. 管理者（info@4410-corp.jp）へ通知メール送信
+    sendMailSmart(
+      ADMIN_EMAIL,
+      `【Liberté FC】お問い合わせがありました（${data.name}様 / ${data.inquiryType}）`,
+      [
         'Liberté FC募集LPのフォームより、新しいお問い合わせがありました。',
         '',
         '────────────────────────',
@@ -113,22 +146,20 @@ function doPost(e) {
         '────────────────────────',
         '',
         '※このメールにそのまま返信すると、お問い合わせ者様へ返信できます。'
-      ].join('\n')
-    });
+      ].join('\n'),
+      data.email || REPLY_TO_EMAIL
+    );
 
     // 2. お問い合わせ者様へ自動返信メール送信
-    // ※GASの仕様上、実際の差出人アドレスはデプロイしたGoogleアカウントになりますが、
-    //   差出人名と返信先（replyTo）に上記の値を設定しています。
     if (data.email) {
-      MailApp.sendEmail({
-        to: data.email,
-        replyTo: REPLY_TO_EMAIL,
-        name: SENDER_NAME,
-        subject: '【Liberté（リベルテ）】お問い合わせありがとうございます',
-        body: [
+      sendMailSmart(
+        data.email,
+        '【Liberté（リベルテ）】お問い合わせありがとうございます',
+        [
           `${data.name} 様`,
           '',
-          'この度は Liberté（リベルテ）フランチャイズ加盟募集にお問い合わせいただき、誠にありがとうございます。',
+          'この度は Liberté（リベルテ）フランチャイズ加盟募集に',
+          'お問い合わせいただき、誠にありがとうございます。',
           '以下の内容でお問い合わせを受け付けいたしました。',
           '内容を確認のうえ、担当者より順次ご連絡いたします。',
           '',
@@ -144,8 +175,9 @@ function doPost(e) {
           '〒910-0814 福井県福井市高木中央2-2810 高山ビル2-A',
           `Email: ${REPLY_TO_EMAIL}`,
           '────────────────────────'
-        ].join('\n')
-      });
+        ].join('\n'),
+        REPLY_TO_EMAIL
+      );
     }
 
     return createJsonResponse({ status: 'ok' });
