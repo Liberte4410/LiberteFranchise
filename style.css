@@ -962,7 +962,10 @@ body { font-family: 'Noto Sans JP', 'Zen Kaku Gothic New', sans-serif; }
   #contact-form-section .glass-card > .form-help, #contact-form-section .glass-card > div:last-child { margin-left: 14px; margin-right: 14px; }
   #contact-form-section .glass-card > div:last-child p { font-size: 18px; }
   #contact-form-section .contact-line-intro > span { display: block; font-size: clamp(13px, 4.2vw, 18px); white-space: nowrap; }
-  .glass-footer .footer-address { display: block; font-size: clamp(11px, 3.6vw, 15px); white-space: nowrap; }
+  .glass-footer .footer-sp-line { display: block; white-space: nowrap; }
+  .glass-footer .footer-tagline .footer-sp-line { font-size: clamp(11px, 3.85vw, 15px); }
+  .glass-footer .footer-operator .footer-sp-line,
+  .glass-footer .footer-address { display: block; font-size: clamp(10.5px, 3.35vw, 15px); white-space: nowrap; }
   .glass-footer { padding-bottom: 115px; }
 }
 @media (max-width: 600px) {
